@@ -1,0 +1,2 @@
+// Root project holds no build logic; each loader module (neoforge, fabric) is self-contained
+// and pulls shared sources from shared/src/main.

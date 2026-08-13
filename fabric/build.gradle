@@ -1,0 +1,39 @@
+plugins {
+    id 'fabric-loom' version '1.17.19'
+}
+
+version = rootProject.property('mod_version')
+group = rootProject.property('mod_group_id')
+base { archivesName = "${rootProject.property('mod_id')}-fabric-${rootProject.property('minecraft_version')}" }
+
+java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
+
+repositories {
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
+    maven { url = 'https://maven.blamejared.com/' }
+}
+
+sourceSets.main {
+    java.srcDir rootProject.file('shared/src/main/java')
+    resources.srcDir rootProject.file('shared/src/main/resources')
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${rootProject.property('minecraft_version')}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.property('fabric_loader_version')}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${rootProject.property('fabric_api_version')}"
+
+    // Recipe viewer APIs — loom remaps these to Mojang mappings so the shared code compiles.
+    modCompileOnly "dev.emi:emi-fabric:${rootProject.property('emi_version')}:api"
+    modCompileOnly "mezz.jei:jei-1.21.1-common-api:${rootProject.property('jei_version')}"
+    modCompileOnly "mezz.jei:jei-1.21.1-fabric-api:${rootProject.property('jei_version')}"
+}
+
+processResources {
+    def props = [version: rootProject.property('mod_version')]
+    inputs.properties(props)
+    filesMatching('fabric.mod.json') {
+        expand props
+    }
+}

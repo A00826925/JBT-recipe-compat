@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "jbtviewer",
+  "version": "${version}",
+  "name": "JBT Recipe Viewer Companion",
+  "description": "Lists Jake's Build Tools items in the creative menu and in EMI/JEI. Requires the JBT datapack + resourcepack installed; ships none of its assets. JBT by maybejake.",
+  "authors": ["rickyy"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.rickyy.jbtviewer.fabric.JbtViewerFabric"],
+    "jei_mod_plugin": ["dev.rickyy.jbtviewer.compat.jei.JbtJeiPlugin"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "emi": "*",
+    "jei": "*"
+  }
+}

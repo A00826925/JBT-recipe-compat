@@ -1,0 +1,50 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.143'
+}
+
+version = rootProject.property('mod_version')
+group = rootProject.property('mod_group_id')
+base { archivesName = "${rootProject.property('mod_id')}-neoforge-${rootProject.property('minecraft_version')}" }
+
+java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
+
+repositories {
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
+    maven { url = 'https://maven.blamejared.com/' }
+}
+
+sourceSets.main {
+    java.srcDir rootProject.file('shared/src/main/java')
+    resources.srcDir rootProject.file('shared/src/main/resources')
+}
+
+neoForge {
+    version = rootProject.property('neo_forge_version')
+    runs { client { client() } }
+    mods {
+        "${rootProject.property('mod_id')}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    compileOnly "dev.emi:emi-neoforge:${rootProject.property('emi_version')}:api"
+    compileOnly "mezz.jei:jei-1.21.1-common-api:${rootProject.property('jei_version')}"
+    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${rootProject.property('jei_version')}"
+}
+
+def expandProps = [
+        mod_id     : rootProject.property('mod_id'),
+        mod_name   : rootProject.property('mod_name'),
+        mod_version: rootProject.property('mod_version'),
+        mod_authors: rootProject.property('mod_authors'),
+        mod_license: rootProject.property('mod_license'),
+]
+
+tasks.named('processResources', ProcessResources).configure {
+    inputs.properties(expandProps)
+    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
+        expand expandProps
+    }
+}
